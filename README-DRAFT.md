@@ -17,11 +17,11 @@ Note that the project is hosted on Heroku free-plan which has slow spin-up times
 
 ### Feature Walkthroughs
 * [Creating New Client](https://youtu.be/S4hFWrvEMEs)
-* [Updating Client Information]()
-* [Creating Client Packages and Workflows]()
-* [Creating & Updating Client Events]()
-* [Updating Client Packages to Remove Events and Workflows]()
-* [Toggling Task Completion in Client Workflows]()
+* [Updating Client Information](https://youtu.be/jgDKFMmitg8)
+* [Creating Client Packages](https://youtu.be/uYYPxFlE4j8)
+* [Updating Client Packages to Create Workflows and Create Events](https://youtu.be/t_G9iKNXW-8)
+* [Updating Client Packages to Remove Events and Workflows](https://youtu.be/ajFJoyFmCwM)
+* [Toggling Task Completion in Client Workflows](https://youtu.be/-RgP7XEnLcc)
 
 ## Local Development
 ### Setup
@@ -65,6 +65,7 @@ These formatted values allow the frontend codebase to immediately render values 
 #### 4. Prepare data for forms 
 For example, dates need to be a specific date format to render correctly in the input date elements.
 #### 5. Generate empty data modules
+For example, when passing in no existing event object to `DataAdapter.toEventModel()`, it will generate a default event data object with no UUID. This is then used to pass into a create event form to make sure the form data shape is what the API expects. 
 
 ### MockApiHandler class 
 
