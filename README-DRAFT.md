@@ -4,7 +4,8 @@ Focal is a workflow and client management tool for wedding photographers. It aim
 
 Future features would include integrating third party services like Google Gmail, Google Calendar or Stripe to reduce context switching for the users. For example, the app would be able to send emails, update their calendars, or send invoices directly from the workflow tasks. 
 
-The project is built in React and works with a [Elixir/Phoenix API](https://github.com/Focal-App/focal-api). Note that the project is hosted on Heroku free-plan which has slow spin up times -- Please give it a few seconds to load.
+The project is built in React and works with a [Elixir/Phoenix API](https://github.com/Focal-App/focal-api). Other dependencies include `react-testing-library`, `formik`, `date-fns`, `axios`, `sass`, `react-router`, `moment`, `jest`.
+Note that the project is hosted on Heroku free-plan which has slow spin up times -- Please give it a few seconds to load.
 
 ### Features
 * Google Authentication
