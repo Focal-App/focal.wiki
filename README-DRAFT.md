@@ -46,8 +46,8 @@ git push origin/<branch name>:master --force
 The DataAdapter class acts as a boundary between the data received from the API and the data shape the rest of the frontend codebase relies on. By wrapping incoming API data with our DataAdapters, any changes to the API data shape can be handled in one place as opposed to updating the changes throughout the codebase.
 
 #### Functionality Includes:
-#### 1. Predictable Data Shapes for the frontend
-#### 2. Transform API values to formatted values
+#### 1. Creating predictable data shapes for the frontend
+#### 2. Transforming API value transformer to formatted values
 It can set formatted default values for null or un-renderable API values that the frontend can render with. For example:
 ```
 // Null values are turned to dashes to signify no content
@@ -61,10 +61,10 @@ null → "-"
 ```
 These formatted values allow the frontend codebase to immediately render values without checking the validity of the value (no more `event_name ? event_name : "-"` validity checks in react components).
 
-#### 3. Prepare data for the API (reverses the formatted value changes)
-#### 4. Prepare data for forms 
+#### 3. Preparing data for the API (reverses the formatted value changes)
+#### 4. Preparing data for forms 
 For example, dates need to be a specific date format to render correctly in the input date elements.
-#### 5. Generate empty data modules
+#### 5. Generating empty data modules
 For example, when passing in no existing event object to `DataAdapter.toEventModel()`, it will generate a default event data object with no UUID. This is then used to pass into a create event form to make sure the form data shape is what the API expects. 
 
 ### MockApiHandler class 
