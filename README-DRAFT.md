@@ -23,7 +23,30 @@ Note that the project is hosted on Heroku free-plan which has slow spin up times
 * [Updating Client Packages to Remove Events and Workflows]()
 * [Toggling Task Completion in Client Workflows]()
 
-### Local Development Setup
+## Technical Highlights
+#### DataAdapter class
+The DataAdapter class acts as a boundary between the data received from the API and the data shape the rest of the frontend codebase relies on. By wrapping incoming API data with our DataAdapters, any changes to API data shape can be handled in one place (DataAdapters class) as opposed to having to update values throughout the codebase.
+
+Another benefit is that it can set formatted default values for null or un-renderable API values that the frontend can render with. For example:
+```
+// Null values are turned to dashes to signify no content
+null → "-"
+
+// ISOStrings are converted to formatted dates
+"2019-04-17T07:00:00.000Z" → "April 17, 2019"
+
+// Penny integers are converted to price strings
+1000 → "10.00"
+```
+These formatted values allow the frontend codebase to immediately render values without checking the validity of the value (no more `event_name ? event_name : "-"` validity checks in react components).
+
+The class is also used to prepare data for the API (reversing the formatted value changes) and for forms (for example, dates need to a specific date format to render correctly in the input date elements).
+
+#### MockApiHandler class 
+#### Behavioral Level Tests
+
+## Local Development
+### Setup
 ```
 git clone https://github.com/Focal-App/focal.git
 cd focal
