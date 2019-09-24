@@ -1,8 +1,10 @@
 ![Imgur](https://i.imgur.com/zKCEzXz.png)
 # [Focal](https://focal--app.herokuapp.com)
-Focal is a workflow and client management tool for wedding photographers. The project is built in React and works with a [Elixir/Phoenix API](https://github.com/Focal-App/focal-api).
+Focal is a workflow and client management tool for wedding photographers. It aims to help a photographer consolidate a clients information (personal info, photography packages, shoot events, and private notes) and tie it to a set of workflow tasks. 
 
-Note that the project is hosted on Heroku free-plan which has slow spin up times. Please give it a few seconds to load.
+Future features would include integrating third party services like Google Gmail, Google Calendar or Stripe to reduce context switching for the users. For example, the app would be able to send emails, update their calendars, or send invoices directly from the workflow tasks. 
+
+The project is built in React and works with a [Elixir/Phoenix API](https://github.com/Focal-App/focal-api). Note that the project is hosted on Heroku free-plan which has slow spin up times -- Please give it a few seconds to load.
 
 ### Features
 * Google Authentication
@@ -20,7 +22,7 @@ Note that the project is hosted on Heroku free-plan which has slow spin up times
 * [Updating Client Packages to Remove Events and Workflows]()
 * [Toggling Task Completion in Client Workflows]()
 
-# Local Development Setup
+### Local Development Setup
 ```
 git clone https://github.com/Focal-App/focal.git
 cd focal
@@ -28,12 +30,12 @@ npm install
 npm start // in one terminal
 npm test // in a second terminal
 ```
-#### Deploying Master
+### Deploying Master
 ```
 git push heroku master --force
 ```
 
-#### Deploying Non-Master branch
+### Deploying Non-Master branch
 ```
 git push origin/<branch name>:master --force
 ```
