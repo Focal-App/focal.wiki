@@ -23,7 +23,7 @@ Note that the project is hosted on Heroku free-plan which has slow spin-up times
 * [Updating Client Packages to Remove Events and Workflows]()
 * [Toggling Task Completion in Client Workflows]()
 
-# Local Development
+## Local Development
 ### Setup
 ```
 git clone https://github.com/Focal-App/focal.git
@@ -41,14 +41,13 @@ git push heroku master --force
 ```
 git push origin/<branch name>:master --force
 ```
-
-# Technical Highlights
-## DataAdapter class
+## Technical Highlights 
+### DataAdapter class
 The DataAdapter class acts as a boundary between the data received from the API and the data shape the rest of the frontend codebase relies on. By wrapping incoming API data with our DataAdapters, any changes to the API data shape can be handled in one place as opposed to updating the changes throughout the codebase.
 
-### Functionality Includes:
-### 1. Predictable Data Shapes
-### 2. Transform API values to formatted values
+#### Functionality Includes:
+#### 1. Predictable Data Shapes for the frontend
+#### 2. Transform API values to formatted values
 It can set formatted default values for null or un-renderable API values that the frontend can render with. For example:
 ```
 // Null values are turned to dashes to signify no content
@@ -62,11 +61,11 @@ null → "-"
 ```
 These formatted values allow the frontend codebase to immediately render values without checking the validity of the value (no more `event_name ? event_name : "-"` validity checks in react components).
 
-### 3. Prepare data for the API (reverses the formatted value changes)
-### 4. Prepare data for forms 
+#### 3. Prepare data for the API (reverses the formatted value changes)
+#### 4. Prepare data for forms 
 For example, dates need to be a specific date format to render correctly in the input date elements.
-### 5. Generate empty data modules
+#### 5. Generate empty data modules
 
-## MockApiHandler class 
+### MockApiHandler class 
 
-## Behavioral Level Tests
+### Behavioral Level Tests
