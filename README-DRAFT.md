@@ -65,8 +65,20 @@ These formatted values allow the frontend codebase to immediately render values 
 #### 4. Preparing data for forms 
 For example, dates need to be a specific date format to render correctly in the input date elements.
 #### 5. Generating empty data modules
-For example, when passing in no existing event object to `DataAdapter.toEventModel()`, it will generate a default event data object with no UUID. This is then used to pass into a create event form to make sure the form data shape is what the API expects. 
+For example, `DataAdapter.toEventModel()` will generate a default event data object. This is then used in a create event form to make sure the form data shape is what the API expects. 
 
-### MockApiHandler class 
+### Test Utilities (MockApiHandler and MockApiData)
+MockApiData and MockApiHandler work together to easily set up mock API requests. 
 
+Here's a code snippet in how they would be used to generate a mock ApiHandler for testing purposes:
+```
+ const successfulLoginData = MockApiData.successfulLoginData({ uuid: uuid });
+ const failedLoginData = MockApiData.errorData(["Issue logging in"]);
+ const clientsList = MockApiData.successData([]);
+
+ const apiHandler = new MockAPIHandler({
+      [Endpoints.getUser(uuid)]: [successfulLoginData, failedLoginData],
+      [Endpoints.getClients(uuid)]: [clientsList]
+ });
+```
 ### Behavioral Level Tests
