@@ -107,14 +107,14 @@ Example Setup:
                 package_name: "Wedding Classic", 
                 upcoming_shoot_date: "2020-09-17T14:00:00Z",
                 current_stage: MockApiData.taskData({ 
-                    category: "Proposal & Retainer", step: "Confirm Proposal & Retainer" 
+                    category: "Proposal & Retainer", 
+                    step: "Confirm Proposal & Retainer" 
                 })
             })
         ])
         const client = MockApiData.successData(
             MockApiData.allClientData({ uuid: client_uuid })
         )
-        
         const apiHandler = new MockAPIHandler({ 
             [Endpoints.getClients(user_uuid)]: [clientsList],
             [Endpoints.getClient(client_uuid)]: [client]
