@@ -47,7 +47,7 @@ The DataAdapter class acts as a boundary between the data received from the API 
 
 #### Functionality Includes:
 #### 1. Creating predictable data shapes for the frontend
-#### 2. Transforming API value transformer to formatted values
+#### 2. Transforming API values to formatted values
 It can set formatted default values for null or un-renderable API values that the frontend can render with. For example:
 ```javascript
 // Null values are turned to dashes to signify no content
